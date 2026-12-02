@@ -139,7 +139,7 @@
       ]
     }
   },
-  "builder_commit": "6d009889958a3d235be7561fa535ac8692d62c20",
+  "builder_commit": "805f45818fd0ba6b457e0de3122cbcf659efc738",
   "compiler": "sing-box version 1.11.5",
   "schema_version": 1
 }

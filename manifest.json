@@ -16,17 +16,17 @@
       "view": "combined"
     },
     "block-rules.srs": {
-      "bytes": 1988900,
+      "bytes": 2011145,
       "category": "block-rules",
       "counts": {
         "domain": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "domain_suffix": 231081,
+        "domain_suffix": 234261,
         "ip_cidr": 0
       },
       "format": "sing-box-srs",
-      "sha256": "d6756fffee8967eca22b02622ed4556269a5923e0831f241201baa0665c91457",
+      "sha256": "9c3fc03ee21129a5cfd3aff643818f7a49e02d6550a4b8d69213b5fef384ca9c",
       "source_version": 1,
       "view": "combined"
     },
@@ -46,9 +46,9 @@
       "view": "combined"
     },
     "ip-rules.dat": {
-      "bytes": 13556,
+      "bytes": 12496,
       "format": "v2ray-geoip",
-      "sha256": "aa25d0c578b9fa8180b3696befadad976e28498570c6ff7a13e2fc8eeb8b8c98",
+      "sha256": "7d101e64d3567286aae460d4163a4d8bd61b25071885e37fdd682c1f3edfe12d",
       "tags": [
         "proxy-rules"
       ]
@@ -69,47 +69,47 @@
       "view": "combined"
     },
     "proxy-domains.srs": {
-      "bytes": 1231061,
+      "bytes": 1240434,
       "category": "proxy-rules",
       "counts": {
         "domain": 28,
         "domain_keyword": 0,
         "domain_regex": 4,
-        "domain_suffix": 180502,
+        "domain_suffix": 181694,
         "ip_cidr": 0
       },
       "format": "sing-box-srs",
-      "sha256": "1e390a92e0239cc7c4af1c00dbcd7b37cf06e7b833af5f23dd7e591edbd5b32c",
+      "sha256": "d31335d07f70eb95cab4185c76172286088b53da4f35bb923e0682b192fa2a3c",
       "source_version": 1,
       "view": "domains-only"
     },
     "proxy-ips.srs": {
-      "bytes": 4901,
+      "bytes": 4670,
       "category": "proxy-rules",
       "counts": {
         "domain": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
         "domain_suffix": 0,
-        "ip_cidr": 1354
+        "ip_cidr": 1248
       },
       "format": "sing-box-srs",
-      "sha256": "b8b76b6e24abbe1cef91f5e2396e7f29994adf8d0e2878d7191b3c474c15871c",
+      "sha256": "2eddf7725df29b1857c37004cfdffa2b81d91faf493cba832c6d65a34b608e77",
       "source_version": 1,
       "view": "ips-only"
     },
     "proxy-rules.srs": {
-      "bytes": 1296273,
+      "bytes": 1304234,
       "category": "proxy-rules",
       "counts": {
         "domain": 28,
         "domain_keyword": 0,
         "domain_regex": 4,
-        "domain_suffix": 180502,
-        "ip_cidr": 1354
+        "domain_suffix": 181694,
+        "ip_cidr": 1248
       },
       "format": "sing-box-srs",
-      "sha256": "f473144d516e4631726ed0b104a6ad9f0f2af33ae714b89cb077b4edb4f1c6ba",
+      "sha256": "96d15ca5f147f87b425171caab303d07bb087b24c528a3e81be18661f5a65321",
       "source_version": 1,
       "view": "combined"
     },
@@ -129,9 +129,9 @@
       "view": "combined"
     },
     "site-rules.dat": {
-      "bytes": 9452204,
+      "bytes": 9546742,
       "format": "v2ray-geosite",
-      "sha256": "2b759bd3f851794cf30b0f7c6cadd27b4703fdc7da56a2766de889b7a43dee2c",
+      "sha256": "456bfdb721b1e4256c522a7710d4632ab105e18c3425bd64634f200b2e5681f2",
       "tags": [
         "block-rules",
         "proxy-rules",
@@ -139,7 +139,7 @@
       ]
     }
   },
-  "builder_commit": "e573064141adbc36ecc6b286235733fcd9c771b8",
+  "builder_commit": "ae9111cc3fc5179c19a800dc76926f78733958d3",
   "compiler": "sing-box version 1.11.5",
   "schema_version": 1
 }

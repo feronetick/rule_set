@@ -16,17 +16,17 @@
       "view": "combined"
     },
     "block-rules.srs": {
-      "bytes": 2031342,
+      "bytes": 2034693,
       "category": "block-rules",
       "counts": {
         "domain": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "domain_suffix": 235866,
+        "domain_suffix": 236490,
         "ip_cidr": 0
       },
       "format": "sing-box-srs",
-      "sha256": "7ffb19704853c0af821b6c67a76a78c1f306427b5033f24e392cc2a65aa40981",
+      "sha256": "cb652a25c6d16736f437840b822982167218c17191ea8ec626b811f2cd1d8fb9",
       "source_version": 1,
       "view": "combined"
     },
@@ -69,17 +69,17 @@
       "view": "combined"
     },
     "proxy-domains.srs": {
-      "bytes": 1209000,
+      "bytes": 1210247,
       "category": "proxy-rules",
       "counts": {
         "domain": 39,
         "domain_keyword": 0,
         "domain_regex": 4,
-        "domain_suffix": 178601,
+        "domain_suffix": 178804,
         "ip_cidr": 0
       },
       "format": "sing-box-srs",
-      "sha256": "54c35445dea29ec410973e2640778da82209c07a406f074aa5609ef49ec2362a",
+      "sha256": "093bf00bd766622d1fb1e0276c9c3f21fbb37e831936a5dc7c3cefe96673c0a9",
       "source_version": 1,
       "view": "domains-only"
     },
@@ -99,17 +99,17 @@
       "view": "ips-only"
     },
     "proxy-rules.srs": {
-      "bytes": 1275982,
+      "bytes": 1277325,
       "category": "proxy-rules",
       "counts": {
         "domain": 39,
         "domain_keyword": 0,
         "domain_regex": 4,
-        "domain_suffix": 178601,
+        "domain_suffix": 178804,
         "ip_cidr": 1508
       },
       "format": "sing-box-srs",
-      "sha256": "4612e6c6faf1938186209a8526b96553a8d860c472e5e7bd9a25473f2508c897",
+      "sha256": "35bb3e8878dd05e263766a629adbb0f052a76366136153eb8f3c7b52943c67f3",
       "source_version": 1,
       "view": "combined"
     },
@@ -129,9 +129,9 @@
       "view": "combined"
     },
     "site-rules.dat": {
-      "bytes": 9507262,
+      "bytes": 9526842,
       "format": "v2ray-geosite",
-      "sha256": "0f40d1b89207c849535c2d51d9a76394f5053814bf3f21a1bb7b30d4bdf7fe25",
+      "sha256": "17422d574d2a62c8e3872bcd76faf664444cfa2b33eafb4f88c0e0648188961d",
       "tags": [
         "block-rules",
         "proxy-rules",
@@ -139,7 +139,7 @@
       ]
     }
   },
-  "builder_commit": "72213af64da0992674c160f6c2301b2590714aff",
+  "builder_commit": "b59c8896f1d74caefff5b2467b79d1b87416a833",
   "compiler": "sing-box version 1.11.5",
   "schema_version": 1
 }

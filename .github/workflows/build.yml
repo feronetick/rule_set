@@ -20,10 +20,23 @@ jobs:
       uses: actions/checkout@v2
 
     - name: Get config from private repo
+      env:
+        FILE_URL: ${{ secrets.GH_API_FILE_URL }}
+        TOKEN: ${{ secrets.GH_PERSONAL_TOKEN }}
       run: |
-        curl --fail --show-error --silent --location --retry 3 -H "Authorization: token ${{ secrets.GH_PERSONAL_TOKEN }}" \
-              -H "Accept: application/vnd.github.v3.raw" \
-              ${{ secrets.GH_API_FILE_URL }} > config.json
+        set -euo pipefail
+        file=${FILE_URL%%[?#]*}
+        [[ $file =~ ^(https://api\.github\.com/repos/[[:alnum:]_.-]+/[[:alnum:]_.-]+)/contents/[^[:space:]\"]+$ ]] || exit 1
+        repo=${BASH_REMATCH[1]}
+        fetch() {
+          printf 'header = "Authorization: token %s"\nurl = "%s"\n' "$TOKEN" "$1" |
+            curl -q --silent --fail --retry 3 --config - -H "Accept: $2"
+        }
+        sha=$(fetch "$repo/commits/main" application/vnd.github+json | jq -er .sha 2>/dev/null)
+        [[ $sha =~ ^[0-9a-f]{40}$ ]] || exit 1
+        fetch "$file?ref=$sha" application/vnd.github.raw+json > config.json
+        binding=$(printf '%s:%s:%s' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$sha" | sha256sum)
+        printf 'BINDING=%s\n' "${binding%% *}" >> "$GITHUB_ENV"
 
     - name: Setup Node.js
       uses: actions/setup-node@v2
@@ -34,7 +47,7 @@ jobs:
       run: npm ci
 
     - name: Process Rules
-      run: node process-rules.js
+      run: node process-rules.js >/dev/null 2>&1
   
     - name: Install sing-box
       run: |
@@ -50,7 +63,7 @@ jobs:
         python3 -m unittest discover -s tests -v
 
     - name: Derive proxy views from the same configuration
-      run: python3 scripts/split_rules.py
+      run: python3 scripts/split_rules.py >/dev/null 2>&1
 
     - name: Setup Go
       uses: actions/setup-go@v5
@@ -62,6 +75,7 @@ jobs:
 
     - name: Build site-rules.dat
       run: |
+        exec >/dev/null 2>&1
         mkdir -p dlc-data
 
         found=0
@@ -87,6 +101,7 @@ jobs:
 
     - name: Build ip-rules.dat
       run: |
+        exec >/dev/null 2>&1
         found=0
         for geoip_file in *.geoip.txt; do
           [ -f "$geoip_file" ] || continue
@@ -159,10 +174,20 @@ jobs:
         cp categories/private-ips.json private-ips.singbox.json
 
     - name: Compile and verify SRS and write artifact manifest
-      run: python3 scripts/compile_srs.py
+      run: python3 scripts/compile_srs.py >/dev/null 2>&1
 
-    - name: Commit and push if changed
-      uses: stefanzweifel/git-auto-commit-action@v4
-      with:
-        commit_message: Update rule sets
-        file_pattern: '*.srs *.dat manifest.json'
+    - name: Publish rule sets
+      if: github.ref == 'refs/heads/main'
+      run: |
+        set -euo pipefail
+        [[ $BINDING =~ ^[0-9a-f]{64}$ ]] || exit 1
+        git add -- age-restricted-rules.srs block-rules.srs category-ads-all.srs private-ips.srs \
+          proxy-domains.srs proxy-ips.srs proxy-rules.srs ru-only-rules.srs \
+          ip-rules.dat site-rules.dat manifest.json
+        if [[ $GITHUB_EVENT_NAME == schedule ]] && git diff --cached --quiet; then
+          exit 0
+        fi
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git commit --allow-empty -m "Update rule sets run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT binding=$BINDING"
+        git push origin HEAD:refs/heads/main
